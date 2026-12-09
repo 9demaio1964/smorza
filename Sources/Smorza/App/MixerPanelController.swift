@@ -146,9 +146,9 @@ final class MixerPanelController: NSObject, NSWindowDelegate {
         material.material = .popover
         material.blendingMode = .behindWindow
         material.state = .active
-        material.wantsLayer = true
-        material.layer?.cornerRadius = cornerRadius
-        material.layer?.masksToBounds = true
+        // A layer corner radius does not clip what a behind-window material blurs, so the square
+        // corners showed through over light windows (#29). A mask image clips the blur itself.
+        material.maskImage = roundedMask(radius: cornerRadius)
         content.translatesAutoresizingMaskIntoConstraints = false
         material.addSubview(content)
         NSLayoutConstraint.activate([
@@ -158,6 +158,19 @@ final class MixerPanelController: NSObject, NSWindowDelegate {
             content.bottomAnchor.constraint(equalTo: material.bottomAnchor),
         ])
         return material
+    }
+
+    /// A rounded rectangle that stretches to any size and keeps its corners.
+    private static func roundedMask(radius: CGFloat) -> NSImage {
+        let side = radius * 2 + 1
+        let image = NSImage(size: NSSize(width: side, height: side), flipped: false) { rect in
+            NSColor.black.setFill()
+            NSBezierPath(roundedRect: rect, xRadius: radius, yRadius: radius).fill()
+            return true
+        }
+        image.capInsets = NSEdgeInsets(top: radius, left: radius, bottom: radius, right: radius)
+        image.resizingMode = .stretch
+        return image
     }
 }
 
