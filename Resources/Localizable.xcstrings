@@ -786,7 +786,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@を忘れる"
+            "value": "%@を記憶しない"
           }
         }
       }
@@ -1038,7 +1038,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 下げる"
+            "value": "%@ を下げる"
           }
         }
       }
@@ -1066,7 +1066,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 上げる"
+            "value": "%@ を上げる"
           }
         }
       }
